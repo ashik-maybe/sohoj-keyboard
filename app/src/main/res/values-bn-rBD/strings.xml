@@ -31,11 +31,7 @@
     <string name="auto_cap">অটো-ক্যাপিটালাইজেশন</string>
     <string name="auto_cap_summary">বাক্যের প্রথম শব্দ বড়ো হাতের বর্ণ দিয়ে শুরু হবে</string>
     <string name="select_language">ভাষা</string>
-    <string name="locale_name_en_GB">ইংরেজি (ইউকে)</string>
     <string name="locale_name_en_US">ইংরেজি (ইউএস)</string>
-    <string name="locale_name_es_US">স্প্যানিশ (ইউএস)</string>
-    <string name="locale_name_hi_ZZ">হিংলিশ</string>
-    <string name="locale_name_sr_ZZ">সার্বিয়ান (ল্যাটিন)</string>
     <string name="subtype_traditional">প্রথাগত</string>
     <string name="subtype_compact">সংক্ষিপ্ত</string>
     <string name="subtype_bds">বিডিএস</string>
@@ -55,7 +51,7 @@
     <string name="show_number_row">পৃথক নম্বর সারি প্রদর্শন</string>
     <string name="space_swipe">কার্সর সরাতে স্পেস সোয়াইপ</string>
     <string name="delete_swipe">বিলোপ সোয়াইপ</string>
-    <string name="setup_message">Simple Keyboard সক্রিয় নয়। ভাষা ও ইনপুট সেটিংস খোলার জন্য ঠিক আছে ক্লিক করুন। Simple Keyboard ব্যবহার করার জন্য বর্তমান কিবোর্ড হিসেবে নির্বাচন করতে হবে।</string>
+    <string name="setup_message">Sohoj Keyboard সক্রিয় নয়। ভাষা ও ইনপুট সেটিংস খোলার জন্য ঠিক আছে ক্লিক করুন। Sohoj Keyboard ব্যবহার করার জন্য বর্তমান কিবোর্ড হিসেবে নির্বাচন করতে হবে।</string>
     <string name="user_languages">কিবোর্ডের সক্রিয় ভাষা</string>
     <string name="add_language">ভাষা সংযোজন</string>
     <string name="remove_language">ভাষা অপসারণ</string>

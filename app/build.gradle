@@ -2,7 +2,7 @@ apply plugin: 'com.android.application'
 
 android {
     defaultConfig {
-        applicationId "rkr.simplekeyboard.inputmethod"
+        applicationId "io.github.ashikmaybe.sohojkeyboard"
         compileSdk 37
         minSdkVersion 24
         targetSdkVersion 37
@@ -15,7 +15,7 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-    namespace 'rkr.simplekeyboard.inputmethod'
+    namespace 'io.github.ashikmaybe.sohojkeyboard'
 
     dependenciesInfo {
         includeInApk = false

@@ -22,15 +22,13 @@
     <group
         android:translateX="12"
         android:translateY="12">
+    <path
+        android:fillColor="#F42A41"
+        android:pathData="@string/icon_launcher_pill" />
+
         <path
-            android:fillColor="#5695FD"
-            android:strokeColor="#5695FD"
-            android:strokeWidth="3"
-            android:strokeLineJoin="round"
-            android:pathData="M1,1 17,1 17,5 1,5 z"/>
-        <path
-            android:fillColor="#C8CBCD"
-            android:strokeColor="#C8CBCD"
+            android:fillColor="#D8F0E4"
+            android:strokeColor="#D8F0E4"
             android:strokeWidth="1"
             android:strokeLineJoin="round"
             android:pathData="@string/icon_launcher_keys"/>

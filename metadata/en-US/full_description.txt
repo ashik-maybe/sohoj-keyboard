@@ -1,25 +1,18 @@
-This keyboard is created for those who only need a keyboard and nothing more.
-
-To enable the keyboard:
-
-* Open "Simple Keyboard" from your launcher
-* Enable the Simple Keyboard (default system warning about tracking will be shown)
-* Switch to Simple Keyboard from current Input Method (differs between keyboards, usually long-press space)
-* To edit Simple Keyboard settings long-press "," or open system Settings, Languages &amp; Input, Simple Keyboard.
-* You can enable/disable all the input methods in Settings, Languages &amp; Input, Manage Keyboards (differs between phones)
+Sohoj Keyboard is a tiny, local keyboard with English QWERTY and Bangla phonetic input. All typing stays on your device.
 
 <b>Features:</b>
 
 * Small size (&lt;1MB)
-* Adjustable keyboard height for more screen space
+* English QWERTY and Bangla phonetic layouts
+* Adjustable keyboard height
 * Number row
-* Swipe space to move pointer
+* Swipe space to move cursor
 * Delete swipe
 * Custom theme colors
 * Minimal permissions (only Vibrate)
-* Ads-free
+* No ads
 
-<b>Features it doesn’t have and probably will never have:</b>
+<b>Not included:</b>
 
 * Emojis
 * GIFs
