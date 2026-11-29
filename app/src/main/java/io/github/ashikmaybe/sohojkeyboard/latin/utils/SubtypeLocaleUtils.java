@@ -28,13 +28,10 @@ import android.content.res.Resources;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 
 import io.github.ashikmaybe.sohojkeyboard.R;
 import io.github.ashikmaybe.sohojkeyboard.latin.Subtype;
-import io.github.ashikmaybe.sohojkeyboard.latin.common.LocaleUtils;
 
 /**
  * Utility methods for building subtypes for the supported locales.
@@ -143,29 +140,16 @@ public final class SubtypeLocaleUtils {
     }
 
     /**
-     * Get the list subtypes corresponding to the system's languages.
+     * Get the list of default subtypes.
      * @param resources the resources to use.
-     * @return the default list of subtypes based on the system's languages.
+     * @return the default list of subtypes.
      */
     public static List<Subtype> getDefaultSubtypes(final Resources resources) {
-        final ArrayList<Locale> supportedLocales = new ArrayList<>(sSupportedLocales.length);
-        for (final String localeString : sSupportedLocales) {
-            supportedLocales.add(LocaleUtils.constructLocaleFromString(localeString));
-        }
-
-        final List<Locale> systemLocales = LocaleUtils.getSystemLocales();
-
         final ArrayList<Subtype> subtypes = new ArrayList<>();
-        final HashSet<Locale> addedLocales = new HashSet<>();
-        for (final Locale systemLocale : systemLocales) {
-            final Locale bestLocale = LocaleUtils.findBestLocale(systemLocale, supportedLocales);
-            if (bestLocale != null && !addedLocales.contains(bestLocale)) {
-                addedLocales.add(bestLocale);
-                final String bestLocaleString = LocaleUtils.getLocaleString(bestLocale);
-                final Subtype bestSubtype = getDefaultSubtype(bestLocaleString, resources);
-                if (bestSubtype != null) {
-                    subtypes.add(bestSubtype);
-                }
+        for (final String localeString : DefaultSubtypeLocales.locales()) {
+            final Subtype subtype = getDefaultSubtype(localeString, resources);
+            if (subtype != null) {
+                subtypes.add(subtype);
             }
         }
         if (subtypes.size() == 0) {
