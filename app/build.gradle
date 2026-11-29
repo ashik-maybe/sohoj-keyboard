@@ -3,9 +3,9 @@ apply plugin: 'com.android.application'
 android {
     defaultConfig {
         applicationId "io.github.ashikmaybe.sohojkeyboard"
-        compileSdk 37
+        compileSdk 36
         minSdkVersion 24
-        targetSdkVersion 37
+        targetSdkVersion 36
         versionCode 1
         versionName "1.0"
     }
