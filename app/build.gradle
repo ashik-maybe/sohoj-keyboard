@@ -4,7 +4,7 @@ android {
     defaultConfig {
         applicationId "io.github.ashikmaybe.sohojkeyboard"
         compileSdk 36
-        minSdkVersion 24
+        minSdkVersion 21
         targetSdkVersion 36
         versionCode 1
         versionName "1.0"
@@ -44,4 +44,5 @@ android.applicationVariants.all { variant ->
 }
 
 dependencies {
+    testImplementation 'junit:junit:4.13.2'
 }
