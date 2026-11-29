@@ -1,0 +1,12 @@
+.git
+.gradle
+**/build
+**/.gradle
+local.properties
+*.jks
+*.keystore
+**/signing.env
+*.apk
+.idea
+*.iml
+.DS_Store
