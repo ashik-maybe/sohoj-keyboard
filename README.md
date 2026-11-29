@@ -1,33 +1,72 @@
 # Sohoj Keyboard
 
-A tiny local keyboard: English QWERTY, Bangla phonetic, and an opt-in Bangla BSTI layout.
+A tiny local keyboard for Android: English QWERTY, Bangla phonetic, and an opt-in Bangla BSTI layout. No network access, no dictionary, no ads.
 
-## About
+<img src="images/sohoj-keyboard-screenshot.png" alt="Sohoj Keyboard showing the Bangla phonetic layout" width="500" />
 
-Features:
-- Small size (<1MB)
-- English QWERTY, Bangla phonetic, and opt-in Bangla BSTI layouts
-- Adjustable keyboard height for more screen space
-- Number row
-- Swipe space to move pointer
+![Sohoj Keyboard demo](images/sohoj-keyboard-demo.gif)
+
+## Install
+
+Get the latest signed APK from [GitHub Releases](https://github.com/ashik-maybe/sohoj-keyboard/releases).
+
+1. Install the APK and allow installation from unknown sources when prompted.
+2. Open Android **Settings → Languages & Input → Keyboards**, enable **Sohoj Keyboard**.
+3. Switch to Sohoj Keyboard from your keyboard switcher (usually a long-press on the space bar).
+
+See [RELEASE.md](RELEASE.md) for versioning and the automated release process.
+
+## Keyboards
+
+| Layout | Default | Notes |
+| :--- | :--- | :--- |
+| English (US) QWERTY | Active | Standard Latin typing. |
+| Bangla (Phonetic) | Enabled | Type Bangla with roman letters; case-sensitive, with automatic conjuncts. |
+| Bangla (BSTI) | Opt-in | Fixed BDS 1738:2018 layout with a real Shift layer and long-press overlays. |
+
+To add **Bangla (BSTI)**, open Sohoj Keyboard settings → **Languages**, add Bengali (BSTI), then select it from the keyboard switcher.
+
+## Features
+
+**Typing**
+- English QWERTY and Bangla phonetic typing
+- Opt-in Bangla BSTI layout with Shift layer and vowel/conjunct long-press overlays
+- Bengali punctuation (দারি) and currency (৳) with Latin popups
+- Number row and adjustable keyboard height
+
+**Control**
+- Swipe space to move the pointer
 - Delete swipe
 - Custom theme colors
+
+**Privacy**
+- Keeps all typing on your device
+- No network permission, no dictionary download, no analytics
 - Minimal permissions (only Vibrate)
 - Ads-free
 
-Feature it doesn't have and probably will never have:
+## Not included
+
 - Emojis
 - GIFs
 - Spell checker
 - Swipe typing
 
-## Downloads
+## Build and develop
 
-Get the latest release from [GitHub Releases](https://github.com/ashik-maybe/sohoj-keyboard/releases). See [RELEASE.md](RELEASE.md) for the automated release process.
-TODO: Sohoj Keyboard listing
+A self-contained Podman image is defined in [`Containerfile`](Containerfile). Repository rules for contributors and AI agents are in [`AGENTS.md`](AGENTS.md).
 
-## Credits
+```bash
+podman build -f Containerfile -t sohoj-dev:latest .
+podman run --rm \
+  -v "$PWD:/workspace:Z" \
+  -v "$HOME/.gradle:/root/.gradle:Z" \
+  sohoj-dev:latest \
+  sh -c './gradlew testDebugUnitTest assembleDebug assembleRelease --no-daemon'
+```
 
-Sohoj Keyboard is licensed under GNU GPL v3.0 only. Portions derived from AOSP LatinIME and Simple Keyboard remain Apache-2.0 — see THIRD_PARTY_NOTICES.md.
+## Credits and license
 
-This keyboard is based on AOSP LatinIME keyboard. You can get the original source code in https://android.googlesource.com/platform/packages/inputmethods/LatinIME/
+Sohoj Keyboard is licensed under [GNU GPL v3.0 only](LICENSE). Portions derived from AOSP LatinIME and Simple Keyboard remain Apache-2.0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The BSTI layout follows Ekushey's Bangla BSTI Mobile specification (BDS 1738:2018, CC BY 4.0). The original AOSP LatinIME source is available at [android.googlesource.com](https://android.googlesource.com/platform/packages/inputmethods/LatinIME/).
