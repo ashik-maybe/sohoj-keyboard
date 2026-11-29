@@ -28,20 +28,18 @@
         latin:moreKeys="&#x098B;" />
     <!-- U+09C1: "ু" BENGALI VOWEL SIGN U
          U+09C2: "ূ" BENGALI VOWEL SIGN UU
-         U+0989: "উ" BENGALI LETTER U
-         U+098A: "ঊ" BENGALI LETTER UU -->
+         U+0989: "উ" BENGALI LETTER U -->
     <Key
         latin:keySpec="&#x09C1;"
         latin:keyHintLabel="&#x09C2;"
-        latin:moreKeys="&#x0989;,&#x098A;" />
+        latin:moreKeys="&#x0989;" />
     <!-- U+09BF: "ি" BENGALI VOWEL SIGN I
          U+09C0: "ী" BENGALI VOWEL SIGN II
-         U+0987: "ই" BENGALI LETTER I
-         U+0988: "ঈ" BENGALI LETTER II -->
+         U+0987: "ই" BENGALI LETTER I -->
     <Key
         latin:keySpec="&#x09BF;"
         latin:keyHintLabel="&#x09C0;"
-        latin:moreKeys="&#x0987;,&#x0988;" />
+        latin:moreKeys="&#x0987;" />
     <!-- U+09BE: "া" BENGALI VOWEL SIGN AA
          U+0985: "অ" BENGALI LETTER A
          U+0986: "আ" BENGALI LETTER AA -->
@@ -60,12 +58,10 @@
         latin:keySpec="&#x09AC;"
         latin:keyHintLabel="&#x09AD;" />
     <!-- U+0995: "ক" BENGALI LETTER KA
-         U+0996: "খ" BENGALI LETTER KHA
-         U+0995/U+09CD/U+09B7: "ক্ষ" BENGALI LETTER KA/BENGALI SIGN VIRAMA/BENGALI LETTER SSA -->
+         U+0996: "খ" BENGALI LETTER KHA -->
     <Key
         latin:keySpec="&#x0995;"
-        latin:keyHintLabel="&#x0996;"
-        latin:moreKeys="&#x0995;&#x09CD;&#x09B7;" />
+        latin:keyHintLabel="&#x0996;" />
     <!-- U+09A4: "ত" BENGALI LETTER TA
          U+09A5: "থ" BENGALI LETTER THA
          U+09CE: "ৎ" BENGALI LETTER KHANDA TA -->
