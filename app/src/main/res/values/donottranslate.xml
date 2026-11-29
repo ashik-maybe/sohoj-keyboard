@@ -25,14 +25,17 @@
     <string-array name="locale_exception_keys">
         <item>en_US</item>
         <item>bn_ZZ</item>
+        <item>bn_BD</item>
     </string-array>
 
     <!-- Locale whose name should be displayed in Locale.ROOT. -->
     <string-array name="locale_displayed_in_root_locale">
         <item>bn_ZZ</item>
+        <item>bn_BD</item>
     </string-array>
 
     <string name="locale_name_in_root_locale_bn_ZZ">বাংলা (ফোনেটিক)</string>
+    <string name="locale_name_in_root_locale_bn_BD">Bangla (BSTI)</string>
 
     <!-- Predefined keyboard layouts for additional subtype -->
     <string-array name="predefined_layouts">

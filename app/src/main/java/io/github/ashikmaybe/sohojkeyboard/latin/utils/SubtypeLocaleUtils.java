@@ -43,11 +43,13 @@ public final class SubtypeLocaleUtils {
     }
 
     private static final String LOCALE_BENGALI_PHONETIC = "bn_ZZ";
+    private static final String LOCALE_BENGALI_BANGLADESH = "bn_BD";
     private static final String LOCALE_ENGLISH_UNITED_STATES = "en_US";
 
     private static final String[] sSupportedLocales = new String[] {
             LOCALE_ENGLISH_UNITED_STATES,
-            LOCALE_BENGALI_PHONETIC
+            LOCALE_BENGALI_PHONETIC,
+            LOCALE_BENGALI_BANGLADESH
     };
 
     /**
@@ -66,6 +68,7 @@ public final class SubtypeLocaleUtils {
     public static final String LAYOUT_BENGALI_AKKHOR = "bengali_akkhor";
     public static final String LAYOUT_BENGALI_UNIJOY = "bengali_unijoy";
     public static final String LAYOUT_BENGALI_PHONETIC = "bengali_phonetic";
+    public static final String LAYOUT_BENGALI_BSTI = "bengali_bsti";
     public static final String LAYOUT_BEPO = "bepo";
     public static final String LAYOUT_BULGARIAN = "bulgarian";
     public static final String LAYOUT_BULGARIAN_BDS = "bulgarian_bds";
@@ -221,6 +224,9 @@ public final class SubtypeLocaleUtils {
                     break;
                 case LOCALE_BENGALI_PHONETIC:
                     addLayout(LAYOUT_BENGALI_PHONETIC);
+                    break;
+                case LOCALE_BENGALI_BANGLADESH:
+                    addLayout(LAYOUT_BENGALI_BSTI);
                     break;
             }
             return mSubtypes;

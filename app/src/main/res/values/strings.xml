@@ -56,6 +56,7 @@
     <string name="locale_name_en_US">English (US)</string>
     <!-- Description for the Bangla phonetic keyboard subtype [CHAR LIMIT=25] -->
     <string name="locale_name_bn_ZZ">Bangla (Phonetic)</string>
+    <string name="locale_name_bn_BD">Bangla (BSTI)</string>
     <!-- Description for a keyboard layout listing the language and layout name. -->
     <string name="subtype_generic_layout"><xliff:g id="LANGUAGE_NAME" example="English (US)">%1$s</xliff:g> (<xliff:g id="LAYOUT" example="QWERTY">%2$s</xliff:g>)</string>
     <!-- Description for a traditional keyboard layout, such as Nepali (Traditional). -->
