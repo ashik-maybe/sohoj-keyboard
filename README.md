@@ -1,12 +1,12 @@
 # Sohoj Keyboard
 
-A tiny local keyboard: English QWERTY and Bangla phonetic.
+A tiny local keyboard: English QWERTY, Bangla phonetic, and an opt-in Bangla BSTI layout.
 
 ## About
 
 Features:
 - Small size (<1MB)
-- English QWERTY and Bangla phonetic layouts
+- English QWERTY, Bangla phonetic, and opt-in Bangla BSTI layouts
 - Adjustable keyboard height for more screen space
 - Number row
 - Swipe space to move pointer

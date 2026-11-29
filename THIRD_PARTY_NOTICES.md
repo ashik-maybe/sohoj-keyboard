@@ -213,4 +213,10 @@ AOSP LatinIME and Simple Keyboard — Copyright (C) 2008 The Android Open Source
 
 ## Additional Notice
 
-Bengali phonetic additions in this repository are licensed under GPL-3.0-only. The Sohoj Keyboard name and icon are not licensed for reuse.
+Bengali phonetic and BSTI additions in this repository are licensed under GPL-3.0-only. The Sohoj Keyboard name and icon are not licensed for reuse.
+
+## BSTI key mapping (CC BY 4.0)
+
+The opt-in `Bangla (BSTI)` layout follows Ekushey's **Bangla BSTI Mobile** layout, based on the revised National Keyboard Standard **BDS 1738:2018** (BSTI). Copyright (c) 2026 Ekushey, licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Source: https://github.com/ekushey-org/bangla-bsti-mobile.
+
+The key tables were retyped from the project's published mapping tables; no source code was copied.
