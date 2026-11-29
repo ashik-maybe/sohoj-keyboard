@@ -112,6 +112,21 @@ public class BstiLayoutTest {
         assertEquals(2, DefaultSubtypeLocales.locales().size());
     }
 
+    @Test
+    public void shiftKey_isPresentInBothBstiLayouts() throws Exception {
+        assertTrue(hasShiftKey("src/main/res/xml/rows_bengali_bsti.xml"));
+        assertTrue(hasShiftKey("src/main/res/xml/rows_bengali_bsti_shift.xml"));
+    }
+
+    private static boolean hasShiftKey(String path) throws Exception {
+        for (Element key : readKeys(path)) {
+            if ("shiftKeyStyle".equals(key.getAttributeNS(NS, "keyStyle"))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static List<String> expectedBase() {
         final List<String> out = new ArrayList<String>(26);
         out.addAll(Arrays.asList(ROW1_BASE));

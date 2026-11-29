@@ -31,12 +31,11 @@
         <include latin:keyboardLayout="@xml/rowkeys_bsti2" />
     </Row>
     <Row
-        latin:keyWidth="12.5%p"
+        latin:keyWidth="10%p"
         latin:keyLabelFlags="fontNormal">
-        <include latin:keyboardLayout="@xml/rowkeys_bsti3" />
-        <Key
-            latin:keyStyle="deleteKeyStyle"
-            latin:keyWidth="fillRight" />
+        <Key latin:keyStyle="shiftKeyStyle" latin:keyWidth="14%p" />
+        <include latin:keyXPos="15%p" latin:keyboardLayout="@xml/rowkeys_bsti3" />
+        <Key latin:keyStyle="deleteKeyStyle" latin:keyXPos="86%p" latin:keyWidth="14%p" />
     </Row>
     <include latin:keyboardLayout="@xml/row_qwerty4" />
 </merge>
