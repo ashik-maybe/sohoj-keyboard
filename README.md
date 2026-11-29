@@ -35,6 +35,6 @@ Feature it doesn't have and probably will never have:
 
 ## Credits
 
-Licensed under Apache License Version 2
+Sohoj Keyboard is licensed under GNU GPL v3.0 only. Portions derived from AOSP LatinIME and Simple Keyboard remain Apache-2.0 — see THIRD_PARTY_NOTICES.md.
 
 This keyboard is based on AOSP LatinIME keyboard. You can get the original source code in https://android.googlesource.com/platform/packages/inputmethods/LatinIME/
