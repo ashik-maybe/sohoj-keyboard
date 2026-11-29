@@ -35,7 +35,7 @@
     </string-array>
 
     <string name="locale_name_in_root_locale_bn_ZZ">বাংলা (ফোনেটিক)</string>
-    <string name="locale_name_in_root_locale_bn_BD">Bangla (BSTI)</string>
+    <string name="locale_name_in_root_locale_bn_BD">বাংলা (BSTI)</string>
 
     <!-- Predefined keyboard layouts for additional subtype -->
     <string-array name="predefined_layouts">
