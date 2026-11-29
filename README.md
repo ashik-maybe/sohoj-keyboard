@@ -23,7 +23,7 @@ Feature it doesn't have and probably will never have:
 
 ## Downloads
 
-Get the latest release from [GitHub Releases](https://github.com/ashik-maybe/sohoj-keyboard/releases).
+Get the latest release from [GitHub Releases](https://github.com/ashik-maybe/sohoj-keyboard/releases). See [RELEASE.md](RELEASE.md) for the automated release process.
 TODO: Sohoj Keyboard listing
 
 ## Credits
