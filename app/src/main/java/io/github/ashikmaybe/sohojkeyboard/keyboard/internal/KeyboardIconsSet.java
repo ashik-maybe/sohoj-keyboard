@@ -138,4 +138,19 @@ public final class KeyboardIconsSet {
         }
         throw new RuntimeException("unknown icon id: " + getIconName(iconId));
     }
+
+    public void setIconDrawable(final String name, final Drawable icon) {
+        final Integer iconId = sNameToIdsMap.get(name);
+        if (iconId == null || !isValidIconId(iconId)) {
+            return;
+        }
+        setDefaultBounds(icon);
+        mIcons[iconId] = icon;
+    }
+
+    private static void setDefaultBounds(final Drawable icon)  {
+        if (icon != null) {
+            icon.setBounds(0, 0, icon.getIntrinsicWidth(), icon.getIntrinsicHeight());
+        }
+    }
 }
