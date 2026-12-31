@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Sohoj Keyboard is licensed under GPL-3.0-only. Portions of this repository are derived from AOSP LatinIME and Simple Keyboard and remain under the Apache License, Version 2.0. The full Apache-2.0 license text for those portions follows.
+Sohoj Keyboard is licensed under GPL-3.0-only. Portions of this repository are derived from AOSP LatinIME and Simple Keyboard and remain under the Apache License, Version 2.0. The full Apache-2.0 license text for those portions follows. This file also lists other third-party components bundled or vendored for on-device dictation.
 
 ## Apache License 2.0
 
@@ -220,3 +220,42 @@ Bengali phonetic and BSTI additions in this repository are licensed under GPL-3.
 The opt-in `Bangla (BSTI)` layout follows Ekushey's **Bangla BSTI Mobile** layout, based on the revised National Keyboard Standard **BDS 1738:2018** (BSTI). Copyright (c) 2026 Ekushey, licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Source: https://github.com/ekushey-org/bangla-bsti-mobile.
 
 The key tables were retyped from the project's published mapping tables; no source code was copied.
+
+## tinyasr (Apache-2.0)
+
+On-device dictation uses vendored code from **tinyasr** by Dmytro Karaush (`dkaraush`) in `third_party/tinyasr/`, and bundled English/Bengali model files downloaded from the tinyasr project (`en-es-it-pt.tzf`, `bn.tzf`). Licensed under the Apache License, Version 2.0 (see `third_party/tinyasr/LICENSE`; the Apache-2.0 license text is included above).
+
+- Source: https://github.com/dkaraush/tinyasr
+- Vendored upstream commit: `c2e03f26442ab2e4b9e14c3919a85eede2f86d84`
+
+## Silero VAD (MIT)
+
+On-device dictation uses the **Silero VAD** model (`silero_vad.onnx`) for voice activity detection, obtained from the Silero VAD project.
+
+- Source: https://github.com/snakers4/silero-vad
+- Copyright (c) 2020-present Silero Team
+- License: MIT
+
+```text
+MIT License
+
+Copyright (c) 2020-present Silero Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

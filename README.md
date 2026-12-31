@@ -75,4 +75,8 @@ podman run --rm \
 
 Sohoj Keyboard is licensed under [GNU GPL v3.0 only](LICENSE). Portions derived from AOSP LatinIME and Simple Keyboard remain Apache-2.0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+Thanks to Raimondas Rimkus ([rkkr](https://github.com/rkkr)) and the Simple Keyboard contributors, and to the AOSP LatinIME project, for the upstream keyboard this project builds on.
+
+On-device dictation uses [tinyasr](https://github.com/dkaraush/tinyasr) by Dmytro Karaush (`dkaraush`, Apache-2.0) for speech recognition and the [Silero VAD](https://github.com/snakers4/silero-vad) model (MIT) for voice activity detection.
+
 The BSTI layout follows Ekushey's Bangla BSTI Mobile specification (BDS 1738:2018, CC BY 4.0). The original AOSP LatinIME source is available at [android.googlesource.com](https://android.googlesource.com/platform/packages/inputmethods/LatinIME/).

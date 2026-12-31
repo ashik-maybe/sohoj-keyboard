@@ -18,6 +18,7 @@
 
 package io.github.ashikmaybe.sohojkeyboard.latin.settings;
 
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.res.Resources;
@@ -54,6 +55,17 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
             @Override
             public boolean onPreferenceClick(Preference preference) {
                 openUrl(res.getString(R.string.license_url));
+                return true;
+            }
+        });
+        findPreference("credits").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+            @Override
+            public boolean onPreferenceClick(Preference preference) {
+                new AlertDialog.Builder(getActivity())
+                        .setTitle(R.string.credits)
+                        .setMessage(R.string.credits_message)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
                 return true;
             }
         });

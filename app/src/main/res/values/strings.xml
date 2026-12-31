@@ -119,4 +119,9 @@
     <string name="change_keyboard">Change keyboard</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="license">License</string>
+    <string name="credits">Credits</string>
+    <string name="credits_message">Made with ❤️ by Ashik (https://github.com/ashik-maybe)
+
+Based on Simple Keyboard by Raimondas Rimkus (rkkr).
+Dictation uses tinyasr by Dmytro Karaush (dkaraush) and Silero VAD.</string>
 </resources>
