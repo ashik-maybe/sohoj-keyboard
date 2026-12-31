@@ -34,15 +34,21 @@ To add **Bangla (BSTI)**, open Sohoj Keyboard settings → **Languages**, add Be
 - Bengali punctuation (দারি) and currency (৳) with Latin popups
 - Number row and adjustable keyboard height
 
+**Dictation (on-device)**
+- Mic button on the alphabet keyboard (tap to start/stop)
+- English dictation for English layout
+- Bangla dictation for Bangla Phonetic and Bangla BSTI layouts
+- Runs locally with bundled models (no network, no cloud speech service)
+
 **Control**
 - Swipe space to move the pointer
 - Delete swipe
 - Custom theme colors
 
 **Privacy**
-- Keeps all typing on your device
+- Keeps all typing and dictation on your device
 - No network permission, no dictionary download, no analytics
-- Minimal permissions (only Vibrate)
+- Minimal permissions (vibrate, and microphone only when you use dictation)
 - Ads-free
 
 ## Not included
