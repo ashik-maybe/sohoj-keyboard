@@ -67,6 +67,8 @@ import io.github.ashikmaybe.sohojkeyboard.latin.inputlogic.InputLogic;
 import io.github.ashikmaybe.sohojkeyboard.latin.settings.Settings;
 import io.github.ashikmaybe.sohojkeyboard.latin.settings.SettingsActivity;
 import io.github.ashikmaybe.sohojkeyboard.latin.settings.SettingsValues;
+import io.github.ashikmaybe.sohojkeyboard.latin.dictation.DictationController;
+import io.github.ashikmaybe.sohojkeyboard.latin.dictation.DictationPermissionActivity;
 import io.github.ashikmaybe.sohojkeyboard.latin.utils.ApplicationUtils;
 import io.github.ashikmaybe.sohojkeyboard.latin.utils.LeakGuardHandlerWrapper;
 import io.github.ashikmaybe.sohojkeyboard.latin.utils.ResourceUtils;
@@ -93,6 +95,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     private View mInputView;
 
     private RichInputMethodManager mRichImm;
+    private DictationController mDictationController;
     final KeyboardSwitcher mKeyboardSwitcher;
 
     private AlertDialog mOptionsDialog;
@@ -264,6 +267,33 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         // {@link #resetDictionaryFacilitatorIfNecessary()}.
         loadSettings();
 
+        mDictationController = new DictationController(new DictationController.Host() {
+            @Override
+            public Context getContext() {
+                return LatinIME.this;
+            }
+
+            @Override
+            public android.view.inputmethod.InputConnection getCurrentInputConnection() {
+                return LatinIME.this.getCurrentInputConnection();
+            }
+
+            @Override
+            public String getDictationLanguageCode() {
+                return getDictationLangForCurrentSubtype();
+            }
+
+            @Override
+            public void onDictationStateChanged(final DictationController.State state) {
+                updateVoiceKeyState(state);
+            }
+
+            @Override
+            public void requestDictationPermission() {
+                requestDictationPermissionActivity();
+            }
+        });
+
         // Register to receive ringer mode change.
         final IntentFilter filter = new IntentFilter();
         filter.addAction(AudioManager.RINGER_MODE_CHANGED_ACTION);
@@ -281,6 +311,9 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     @Override
     public void onDestroy() {
+        if (mDictationController != null) {
+            mDictationController.shutdown();
+        }
         mSettings.onDestroy();
         unregisterReceiver(mRingerModeChangeReceiver);
         super.onDestroy();
@@ -352,6 +385,9 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     @Override
     public void onCurrentSubtypeChanged() {
+        if (mDictationController != null) {
+            mDictationController.cancel();
+        }
         mInputLogic.onSubtypeChanged();
         loadKeyboard();
     }
@@ -371,6 +407,9 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     void onStartInputViewInternal(final EditorInfo editorInfo, final boolean restarting) {
         super.onStartInputView(editorInfo, restarting);
+        if (mDictationController != null) {
+            mDictationController.cancel();
+        }
 
         // Switch to the null consumer to handle cases leading to early exit below, for which we
         // also wouldn't be consuming gesture data.
@@ -466,6 +505,9 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     @Override
     public void onWindowHidden() {
+        if (mDictationController != null) {
+            mDictationController.cancel();
+        }
         super.onWindowHidden();
         final MainKeyboardView mainKeyboardView = mKeyboardSwitcher.getMainKeyboardView();
         if (mainKeyboardView != null) {
@@ -474,6 +516,9 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     }
 
     void onFinishInputInternal() {
+        if (mDictationController != null) {
+            mDictationController.cancel();
+        }
         super.onFinishInput();
 
         mInputLogic.finishBanglaComposing();
@@ -485,6 +530,9 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     }
 
     void onFinishInputViewInternal(final boolean finishingInput) {
+        if (mDictationController != null) {
+            mDictationController.cancel();
+        }
         super.onFinishInputView(finishingInput);
         // Hiding the view does not always end the input session; finish any live word here too.
         mInputLogic.finishBanglaComposing();
@@ -712,6 +760,40 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         return mOptionsDialog != null && mOptionsDialog.isShowing();
     }
 
+    private String getDictationLangForCurrentSubtype() {
+        final Subtype subtype = mRichImm.getCurrentSubtype();
+        if (subtype == null) return null;
+        final String locale = subtype.getLocale();
+        if (locale == null) return null;
+        final String lower = locale.toLowerCase(java.util.Locale.ROOT);
+        if (lower.startsWith("bn")) return "bn";
+        if (lower.startsWith("en")) return "en";
+        return null;
+    }
+
+    private void requestDictationPermissionActivity() {
+        try {
+            final Intent intent = new Intent(this, DictationPermissionActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } catch (RuntimeException ignored) {
+            // Permission prompt is best-effort from IME context.
+        }
+    }
+
+    private void updateVoiceKeyState(final DictationController.State state) {
+        final MainKeyboardView view = mKeyboardSwitcher.getMainKeyboardView();
+        if (view != null) {
+            view.setVoiceKeyState(state);
+        }
+    }
+
+    private void toggleVoiceDictation() {
+        if (mDictationController != null) {
+            mDictationController.toggle();
+        }
+    }
+
     public void switchToNextSubtype() {
         final IBinder token = getWindow().getWindow().getAttributes().token;
         mRichImm.switchToNextInputMethod(token, !shouldSwitchToOtherInputMethods(token));
@@ -747,6 +829,10 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     // This method is public for testability of LatinIME, but also in the future it should
     // completely replace #onCodeInput.
     public void onEvent(final Event event) {
+        if (event.mKeyCode == Constants.CODE_VOICE) {
+            toggleVoiceDictation();
+            return;
+        }
         final InputTransaction completeInputTransaction =
                 mInputLogic.onCodeInput(mSettings.getCurrent(), event);
         updateStateAfterInputTransaction(completeInputTransaction);
