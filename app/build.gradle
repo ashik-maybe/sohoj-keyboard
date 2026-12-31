@@ -1,5 +1,7 @@
 apply plugin: 'com.android.application'
 
+def tinyAsrJniLibsDir = "$buildDir/generated/jniLibs"
+
 android {
     defaultConfig {
         applicationId "io.github.ashikmaybe.sohojkeyboard"
@@ -17,6 +19,12 @@ android {
     }
     namespace 'io.github.ashikmaybe.sohojkeyboard'
 
+    sourceSets {
+        main {
+            jniLibs.srcDirs += [tinyAsrJniLibsDir]
+        }
+    }
+
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
@@ -31,6 +39,24 @@ android {
         }
     }
 }
+
+def tinyAsrAbis = ['armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64']
+
+tasks.register('buildTinyAsrAndroid', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'bash', 'tools/build_tinyasr_android.sh'
+    inputs.dir("$rootProject.projectDir/third_party/tinyasr")
+    inputs.files("$rootProject.projectDir/tools/build_tinyasr_android.sh")
+    inputs.dir("$rootProject.projectDir/app/src/main/jni").optional(true)
+    outputs.dir(tinyAsrJniLibsDir)
+    onlyIf {
+        def jniSource = file("$rootProject.projectDir/app/src/main/jni/tinyasr_jni.c")
+        def missing = tinyAsrAbis.any { abi -> !file("$tinyAsrJniLibsDir/$abi/libtinyasr_jni.so").exists() }
+        jniSource.exists() && missing
+    }
+}
+
+preBuild.dependsOn tasks.named('buildTinyAsrAndroid')
 
 def abiVersionCodes = ['armeabi-v7a': 1, 'arm64-v8a': 2, 'x86': 3, 'x86_64': 4]
 android.applicationVariants.all { variant ->
