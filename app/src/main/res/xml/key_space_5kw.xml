@@ -22,8 +22,32 @@
     xmlns:latin="http://schemas.android.com/apk/res-auto"
     >
     <switch>
+        <!-- ZWNJ + globe: shrink space by 10% to make room for mic key in row. -->
         <case
             latin:keyboardLayoutSet="bengali_akkhor|farsi|kannada|nepali_romanized|nepali_traditional|urdu|telugu"
+            latin:languageSwitchKeyEnabled="true"
+            >
+            <Key
+                latin:keyStyle="languageSwitchKeyStyle" />
+            <Key
+                latin:keyStyle="spaceKeyStyle"
+                latin:keyWidth="20%p" />
+            <Key
+                latin:keyStyle="zwnjKeyStyle" />
+        </case>
+        <!-- ZWNJ + no globe: shrink space by 10% to make room for mic key in row. -->
+        <case
+            latin:keyboardLayoutSet="bengali_akkhor|farsi|kannada|nepali_romanized|nepali_traditional|urdu|telugu"
+            latin:languageSwitchKeyEnabled="false"
+            >
+            <Key
+                latin:keyStyle="spaceKeyStyle"
+                latin:keyWidth="30%p" />
+            <Key
+                latin:keyStyle="zwnjKeyStyle" />
+        </case>
+        <!-- Globe shown: space shrinks to make room for mic key in row. -->
+        <case
             latin:languageSwitchKeyEnabled="true"
             >
             <Key
@@ -31,32 +55,12 @@
             <Key
                 latin:keyStyle="spaceKeyStyle"
                 latin:keyWidth="30%p" />
-            <Key
-                latin:keyStyle="zwnjKeyStyle" />
         </case>
-        <case
-            latin:keyboardLayoutSet="bengali_akkhor|farsi|kannada|nepali_romanized|nepali_traditional|urdu|telugu"
-            latin:languageSwitchKeyEnabled="false"
-            >
-            <Key
-                latin:keyStyle="spaceKeyStyle"
-                latin:keyWidth="40%p" />
-            <Key
-                latin:keyStyle="zwnjKeyStyle" />
-        </case>
-        <case
-            latin:languageSwitchKeyEnabled="true"
-            >
-            <Key
-                latin:keyStyle="languageSwitchKeyStyle" />
-            <Key
-                latin:keyStyle="spaceKeyStyle"
-                latin:keyWidth="40%p" />
-        </case>
+        <!-- No globe: space shrinks to make room for mic key in row. -->
         <default>
             <Key
                 latin:keyStyle="spaceKeyStyle"
-                latin:keyWidth="50%p" />
+                latin:keyWidth="40%p" />
         </default>
     </switch>
 </merge>
