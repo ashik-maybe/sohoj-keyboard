@@ -596,4 +596,25 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         paint.clearShadowLayer();
         paint.setTextScaleX(1.0f);
     }
+
+    public void setVoiceKeyState(final io.github.ashikmaybe.sohojkeyboard.latin.dictation.DictationController.State state) {
+        final Keyboard keyboard = getKeyboard();
+        if (keyboard == null) return;
+        final android.graphics.drawable.Drawable icon = getContext().getDrawable(
+                io.github.ashikmaybe.sohojkeyboard.R.drawable.sym_keyboard_voice);
+        if (icon == null) return;
+        final android.graphics.drawable.Drawable mutated = icon.mutate();
+        if (state == io.github.ashikmaybe.sohojkeyboard.latin.dictation.DictationController.State.LISTENING) {
+            mutated.setTint(0xFFE53935);
+        } else if (state == io.github.ashikmaybe.sohojkeyboard.latin.dictation.DictationController.State.PROCESSING) {
+            mutated.setTint(0xFFF9A825);
+        } else if (state == io.github.ashikmaybe.sohojkeyboard.latin.dictation.DictationController.State.ERROR) {
+            mutated.setTint(0xFFB71C1C);
+        }
+        mutated.setBounds(0, 0, mutated.getIntrinsicWidth(), mutated.getIntrinsicHeight());
+        keyboard.mIconsSet.setIconDrawable(
+                io.github.ashikmaybe.sohojkeyboard.keyboard.internal.KeyboardIconsSet.NAME_VOICE_KEY,
+                mutated);
+        invalidateAllKeys();
+    }
 }
