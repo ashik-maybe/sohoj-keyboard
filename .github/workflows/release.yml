@@ -60,6 +60,7 @@ jobs:
           SOHOJ_STORE_PASSWORD: ${{ secrets.SOHOJ_STORE_PASSWORD }}
           SOHOJ_KEY_ALIAS: ${{ secrets.SOHOJ_KEY_ALIAS }}
           SOHOJ_KEY_PASSWORD: ${{ secrets.SOHOJ_KEY_PASSWORD }}
+          TAG_NAME: ${{ inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
           SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
@@ -78,8 +79,15 @@ jobs:
           for apk in "${apks[@]}"; do
             base="$(basename "$apk")"
             signed_base="${base/-unsigned/}"
-            aligned="$OUT/${signed_base%.apk}-aligned.apk"
-            signed="$OUT/$signed_base"
+            # app-arm64-v8a-release.apk -> sohoj-keyboard-<tag>-arm64-v8a.apk
+            abi="${signed_base#app-}"
+            abi="${abi%-release.apk}"
+            if [ "$abi" = "$signed_base" ] || [ -z "$abi" ]; then
+              abi="release"
+            fi
+            signed_name="sohoj-keyboard-${TAG_NAME}-${abi}.apk"
+            aligned="$OUT/${signed_name%.apk}-aligned.apk"
+            signed="$OUT/$signed_name"
 
             "$BUILD_TOOLS/zipalign" -f 4 "$apk" "$aligned"
             "$BUILD_TOOLS/apksigner" sign \
