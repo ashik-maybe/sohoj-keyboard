@@ -35,9 +35,11 @@ for i in "${!ABIS[@]}"; do
   echo "==> Building tinyasr for $ABI ($TARGET)"
   mkdir -p "$BUILD_ROOT/$ABI"
 
-  export CC_$TARGET="$CC_BIN"
-  export AR_$TARGET="$AR_BIN"
+  TARGET_ENV="${TARGET//-/_}"
+  export CC_${TARGET_ENV}="$CC_BIN"
+  export AR_${TARGET_ENV}="$AR_BIN"
   export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER="$TOOLCHAIN/bin/armv7a-linux-androideabi${ANDROID_API}-clang"
+  export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS="-C target-feature=+neon,-fp16"
   export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$TOOLCHAIN/bin/aarch64-linux-android${ANDROID_API}-clang"
   export CARGO_TARGET_I686_LINUX_ANDROID_LINKER="$TOOLCHAIN/bin/i686-linux-android${ANDROID_API}-clang"
   export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$TOOLCHAIN/bin/x86_64-linux-android${ANDROID_API}-clang"
