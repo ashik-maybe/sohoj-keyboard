@@ -34,8 +34,8 @@
                 latin:moreKeys="!text/morekeys_s" />
             <Key
                 latin:keySpec="d"
-                latin:keyHintLabel="$"
-                latin:additionalMoreKeys="$"
+                latin:keyHintLabel="!text/keyspec_currency"
+                latin:additionalMoreKeys="!text/keyspec_currency"
                 latin:moreKeys="!text/morekeys_d" />
             <Key
                 latin:keySpec="f"

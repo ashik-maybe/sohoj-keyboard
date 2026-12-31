@@ -807,6 +807,64 @@ public final class KeyboardTextsTable {
         /* keyspec_tablet_period */ "\u0964",
     };
 
+    /* Locale bn_ZZ: Bengali (Phonetic) */
+    private static final String[] TEXTS_bn_ZZ = {
+        /* morekeys_a ~ */
+        null, null, null, null,
+        /* ~ morekeys_u */
+        /* keylabel_to_alpha ~ */
+        null,
+        /* morekeys_i ~ */
+        null, null, null, null, null, null,
+        /* ~ single_quotes */
+        // U+09F3: "৳" BENGALI RUPEE SIGN
+        /* keyspec_currency */ "\u09F3",
+        /* morekeys_y ~ */
+        null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+        null, null, null, null, null,
+        /* ~ morekeys_cyrillic_soft_sign */
+        // U+09E7: "১" BENGALI DIGIT ONE
+        /* keyspec_symbols_1 */ "\u09E7",
+        // U+09E8: "২" BENGALI DIGIT TWO
+        /* keyspec_symbols_2 */ "\u09E8",
+        // U+09E9: "৩" BENGALI DIGIT THREE
+        /* keyspec_symbols_3 */ "\u09E9",
+        // U+09EA: "৪" BENGALI DIGIT FOUR
+        /* keyspec_symbols_4 */ "\u09EA",
+        // U+09EB: "৫" BENGALI DIGIT FIVE
+        /* keyspec_symbols_5 */ "\u09EB",
+        // U+09EC: "৬" BENGALI DIGIT SIX
+        /* keyspec_symbols_6 */ "\u09EC",
+        // U+09ED: "৭" BENGALI DIGIT SEVEN
+        /* keyspec_symbols_7 */ "\u09ED",
+        // U+09EE: "৮" BENGALI DIGIT EIGHT
+        /* keyspec_symbols_8 */ "\u09EE",
+        // U+09EF: "৯" BENGALI DIGIT NINE
+        /* keyspec_symbols_9 */ "\u09EF",
+        // U+09E6: "০" BENGALI DIGIT ZERO
+        /* keyspec_symbols_0 */ "\u09E6",
+        // Label for "switch to symbols" key.
+        /* keylabel_to_symbol */ "?\u09E7\u09E8\u09E9",
+        /* additional_morekeys_symbols_1 */ "1",
+        /* additional_morekeys_symbols_2 */ "2",
+        /* additional_morekeys_symbols_3 */ "3",
+        /* additional_morekeys_symbols_4 */ "4",
+        /* additional_morekeys_symbols_5 */ "5",
+        /* additional_morekeys_symbols_6 */ "6",
+        /* additional_morekeys_symbols_7 */ "7",
+        /* additional_morekeys_symbols_8 */ "8",
+        /* additional_morekeys_symbols_9 */ "9",
+        /* additional_morekeys_symbols_0 */ "0",
+        /* morekeys_tablet_period */ "!autoColumnOrder!8,\\,,\u0965,?,!,!icon/zwnj_key|\u200C,!icon/zwj_key|\u200D,#,@,!text/keyspec_left_parenthesis,!text/keyspec_right_parenthesis,/,;,:,-,+,\\%",
+        /* morekeys_nordic_row2_11 ~ */
+        null, null, null,
+        /* ~ keyspec_tablet_comma */
+        // U+0964: "।" DEVANAGARI DANDA
+        /* keyspec_period */ "\u0964",
+        /* morekeys_period */ "!autoColumnOrder!8,\\,,\u0965,?,!,!icon/zwnj_key|\u200C,!icon/zwj_key|\u200D,#,@,!text/keyspec_left_parenthesis,!text/keyspec_right_parenthesis,/,;,:,-,+,\\%",
+        /* keyspec_tablet_period */ "\u0964",
+    };
+
     /* Locale bn_IN: Bengali (India) */
     private static final String[] TEXTS_bn_IN = {
         /* morekeys_a ~ */
@@ -4496,6 +4554,7 @@ public final class KeyboardTextsTable {
         "be_BY"  , TEXTS_be_BY, /*   9/ 32 Belarusian (Belarus) */
         "bg"     , TEXTS_bg,    /*   2/  9 Bulgarian */
         "bn_BD"  , TEXTS_bn_BD, /*   2/ 12 Bengali (Bangladesh) */
+        "bn_ZZ"  , TEXTS_bn_ZZ, /*  18/ 59 Bengali (Phonetic) */
         "bn_IN"  , TEXTS_bn_IN, /*   2/ 12 Bengali (India) */
         "ca"     , TEXTS_ca,    /*  11/ 99 Catalan */
         "cs"     , TEXTS_cs,    /*  17/ 21 Czech */
