@@ -18,11 +18,14 @@
 
 package io.github.ashikmaybe.sohojkeyboard.latin.settings;
 
+import android.Manifest;
 import android.app.ActionBar;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceActivity;
@@ -35,11 +38,14 @@ import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 
 import io.github.ashikmaybe.sohojkeyboard.R;
+import io.github.ashikmaybe.sohojkeyboard.compat.PreferenceManagerCompat;
 import io.github.ashikmaybe.sohojkeyboard.latin.utils.FragmentUtils;
 
 public class SettingsActivity extends PreferenceActivity {
     private static final String DEFAULT_FRAGMENT = SettingsFragment.class.getName();
     private static final String TAG = SettingsActivity.class.getSimpleName();
+    private static final String PREF_MIC_PERMISSION_REQUESTED = "pref_mic_permission_requested";
+    private static final int REQ_RECORD_AUDIO = 1;
 
     @Override
     protected void onStart() {
@@ -72,7 +78,25 @@ public class SettingsActivity extends PreferenceActivity {
             builder.setCancelable(false);
 
             builder.create().show();
+        } else {
+            maybeRequestMicrophonePermission();
         }
+    }
+
+    private void maybeRequestMicrophonePermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            return;
+        }
+        final SharedPreferences prefs = PreferenceManagerCompat.getDeviceSharedPreferences(this);
+        if (prefs.getBoolean(PREF_MIC_PERMISSION_REQUESTED, false)) {
+            return;
+        }
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            prefs.edit().putBoolean(PREF_MIC_PERMISSION_REQUESTED, true).apply();
+            return;
+        }
+        prefs.edit().putBoolean(PREF_MIC_PERMISSION_REQUESTED, true).apply();
+        requestPermissions(new String[] { Manifest.permission.RECORD_AUDIO }, REQ_RECORD_AUDIO);
     }
 
     /**
