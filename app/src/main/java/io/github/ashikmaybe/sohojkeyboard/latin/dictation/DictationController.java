@@ -266,10 +266,10 @@ public final class DictationController {
         final String modelAsset;
         if ("bn".equals(lang)) {
             modelName = "bn";
-            modelAsset = "dictation/bn.tzf.gz";
+            modelAsset = "dictation/bn.tzf";
         } else {
             modelName = "en";
-            modelAsset = "dictation/en-es-it-pt.tzf.gz";
+            modelAsset = "dictation/en-es-it-pt.tzf";
         }
         synchronized (mLock) {
             if (mEngine.isModelLoaded() && modelName.equals(mLoadedModelKey)) return true;

@@ -46,19 +46,22 @@ def tinyAsrAbis = ['armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64']
 
 def dictationModels = [
     [
-        name: 'en-es-it-pt.tzf.gz',
+        name: 'en-es-it-pt.tzf',
         url : 'https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/en-es-it-pt.tzf.gz',
-        sha256: '7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20'
+        sha256: '7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20',
+        gunzip: true
     ],
     [
-        name: 'bn.tzf.gz',
+        name: 'bn.tzf',
         url : 'https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/bn.tzf.gz',
-        sha256: 'acf676cdf33b97072f83224a5af7af105f1a4d86d7e448b6a4afc5d387cba791'
+        sha256: 'acf676cdf33b97072f83224a5af7af105f1a4d86d7e448b6a4afc5d387cba791',
+        gunzip: true
     ],
     [
         name: 'silero_vad.onnx',
         url : 'https://raw.githubusercontent.com/snakers4/silero-vad/master/src/silero_vad/data/silero_vad.onnx',
-        sha256: 'f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31'
+        sha256: 'f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31',
+        gunzip: false
     ],
 ]
 
@@ -69,31 +72,21 @@ tasks.register('downloadDictationModels') {
         outDir.mkdirs()
         dictationModels.each { model ->
             def outFile = new File(outDir, model.name)
-            def digest = java.security.MessageDigest.getInstance('SHA-256')
-            def valid = false
-            if (outFile.exists()) {
-                outFile.withInputStream { input ->
-                    byte[] buf = new byte[8192]
-                    int read
-                    while ((read = input.read(buf)) >= 0) {
-                        if (read > 0) digest.update(buf, 0, read)
-                    }
-                }
-                def existing = digest.digest().collect { String.format('%02x', it) }.join()
-                valid = existing == model.sha256
-                if (!valid) {
-                    logger.lifecycle("Dictation model checksum mismatch, re-downloading: ${model.name}")
+            def stampFile = new File(outDir, "${model.name}.sha256")
+            def valid = outFile.exists() && stampFile.exists() && stampFile.text.trim() == model.sha256
+            if (!valid) {
+                if (outFile.exists()) {
+                    logger.lifecycle("Dictation model outdated, re-downloading: ${model.name}")
                     outFile.delete()
                 }
-            }
-            if (!outFile.exists() || !valid) {
+                stampFile.delete()
                 logger.lifecycle("Downloading dictation model: ${model.name}")
-                def tmp = new File(outDir, "${model.name}.tmp")
+                def downloadTmp = new File(outDir, "${model.name}.download")
                 new URL(model.url).withInputStream { input ->
-                    tmp.withOutputStream { output -> output << input }
+                    downloadTmp.withOutputStream { output -> output << input }
                 }
                 def verify = java.security.MessageDigest.getInstance('SHA-256')
-                tmp.withInputStream { input ->
+                downloadTmp.withInputStream { input ->
                     byte[] buf = new byte[8192]
                     int read
                     while ((read = input.read(buf)) >= 0) {
@@ -102,13 +95,27 @@ tasks.register('downloadDictationModels') {
                 }
                 def got = verify.digest().collect { String.format('%02x', it) }.join()
                 if (got != model.sha256) {
-                    tmp.delete()
+                    downloadTmp.delete()
                     throw new GradleException("Checksum mismatch for ${model.name}: expected ${model.sha256}, got ${got}")
                 }
-                tmp.withInputStream { input ->
-                    outFile.withOutputStream { output -> output << input }
+                def tmp = new File(outDir, "${model.name}.tmp")
+                if (model.gunzip) {
+                    downloadTmp.withInputStream { raw ->
+                        new java.util.zip.GZIPInputStream(raw).withStream { input ->
+                            tmp.withOutputStream { output -> output << input }
+                        }
+                    }
+                } else {
+                    downloadTmp.withInputStream { input ->
+                        tmp.withOutputStream { output -> output << input }
+                    }
                 }
-                tmp.delete()
+                downloadTmp.delete()
+                if (!tmp.renameTo(outFile)) {
+                    tmp.delete()
+                    throw new GradleException("Failed to place dictation model: ${model.name}")
+                }
+                stampFile.text = model.sha256
             }
         }
     }
