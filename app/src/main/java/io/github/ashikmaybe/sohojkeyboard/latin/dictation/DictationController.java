@@ -127,7 +127,9 @@ public final class DictationController {
         final Thread t;
         final AtomicBoolean stopFlag;
         final AudioRecord ar;
+        final boolean wasActive;
         synchronized (mLock) {
+            wasActive = mState == State.LISTENING || mState == State.PROCESSING || mEngine.isSessionActive();
             stopFlag = mStopRequested;
             t = mThread;
             ar = mAudioRecord;
@@ -145,12 +147,14 @@ public final class DictationController {
         }
         synchronized (mLock) {
             if (mEngine.isSessionActive()) mEngine.cancelSession();
-            setStateLocked(State.IDLE);
+            if (mState != State.IDLE) setStateLocked(State.IDLE);
         }
-        postToMain(() -> {
-            final InputConnection ic = mHost.getCurrentInputConnection();
-            if (ic != null) ic.setComposingText("", 1);
-        });
+        if (wasActive) {
+            postToMain(() -> {
+                final InputConnection ic = mHost.getCurrentInputConnection();
+                if (ic != null) ic.setComposingText("", 1);
+            });
+        }
     }
 
     /** Release resources. Called when IME is finishing. */
