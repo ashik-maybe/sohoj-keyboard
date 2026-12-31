@@ -168,8 +168,9 @@ public class KeyboardView extends View {
     public void setKeyboard(final Keyboard keyboard) {
         mKeyboard = keyboard;
         final int keyHeight = keyboard.mMostCommonKeyHeight;
-        mKeyDrawParams.updateParams(keyHeight, mKeyVisualAttributes);
-        mKeyDrawParams.updateParams(keyHeight, keyboard.mKeyVisualAttributes);
+        final int keyWidth = keyboard.mMostCommonKeyWidth;
+        mKeyDrawParams.updateParams(keyHeight, keyWidth, mKeyVisualAttributes);
+        mKeyDrawParams.updateParams(keyHeight, keyWidth, keyboard.mKeyVisualAttributes);
         final SharedPreferences prefs = PreferenceManagerCompat.getDeviceSharedPreferences(getContext());
         mCustomColor = Settings.readKeyboardColor(prefs, getContext());
         mTheme = Settings.getKeyboardTheme(getContext());
@@ -311,7 +312,7 @@ public class KeyboardView extends View {
         canvas.translate(keyDrawX, keyDrawY);
 
         final KeyVisualAttributes attr = key.getVisualAttributes();
-        final KeyDrawParams params = mKeyDrawParams.mayCloneAndUpdateParams(key.getHeight(), attr);
+        final KeyDrawParams params = mKeyDrawParams.mayCloneAndUpdateParams(key.getHeight(), key.getWidth(), attr);
         params.mAnimAlpha = Constants.Color.ALPHA_OPAQUE;
 
         if (!key.isSpacer()) {
@@ -449,8 +450,9 @@ public class KeyboardView extends View {
         if (label == null && icon != null) {
             int iconHeight = icon.getIntrinsicHeight();
             int iconWidth = icon.getIntrinsicWidth();
-            // Max 50% of height and max 70% of width
-            final float scale = Math.min(0.5f * keyHeight / iconHeight, 0.7f * keyWidth / iconWidth);
+            final float scale = Math.min(
+                    mKeyVisualAttributes.mIconHeightRatio * keyHeight / iconHeight,
+                    mKeyVisualAttributes.mIconWidthRatio * keyWidth / iconWidth);
             iconHeight = Math.round(iconHeight * scale);
             iconWidth = Math.round(iconWidth * scale);
             final int iconY;
