@@ -1,6 +1,7 @@
 apply plugin: 'com.android.application'
 
 def tinyAsrJniLibsDir = "$buildDir/generated/jniLibs"
+def dictationAssetsDir = "$buildDir/generated/assets"
 
 android {
     defaultConfig {
@@ -22,6 +23,7 @@ android {
     sourceSets {
         main {
             jniLibs.srcDirs += [tinyAsrJniLibsDir]
+            assets.srcDirs += [dictationAssetsDir]
         }
     }
 
@@ -42,6 +44,76 @@ android {
 
 def tinyAsrAbis = ['armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64']
 
+def dictationModels = [
+    [
+        name: 'en-es-it-pt.tzf.gz',
+        url : 'https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/en-es-it-pt.tzf.gz',
+        sha256: '7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20'
+    ],
+    [
+        name: 'bn.tzf.gz',
+        url : 'https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/bn.tzf.gz',
+        sha256: 'acf676cdf33b97072f83224a5af7af105f1a4d86d7e448b6a4afc5d387cba791'
+    ],
+    [
+        name: 'silero_vad.onnx',
+        url : 'https://raw.githubusercontent.com/snakers4/silero-vad/master/src/silero_vad/data/silero_vad.onnx',
+        sha256: 'f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31'
+    ],
+]
+
+tasks.register('downloadDictationModels') {
+    outputs.dir("$dictationAssetsDir/dictation")
+    doLast {
+        def outDir = file("$dictationAssetsDir/dictation")
+        outDir.mkdirs()
+        dictationModels.each { model ->
+            def outFile = new File(outDir, model.name)
+            def digest = java.security.MessageDigest.getInstance('SHA-256')
+            def valid = false
+            if (outFile.exists()) {
+                outFile.withInputStream { input ->
+                    byte[] buf = new byte[8192]
+                    int read
+                    while ((read = input.read(buf)) >= 0) {
+                        if (read > 0) digest.update(buf, 0, read)
+                    }
+                }
+                def existing = digest.digest().collect { String.format('%02x', it) }.join()
+                valid = existing == model.sha256
+                if (!valid) {
+                    logger.lifecycle("Dictation model checksum mismatch, re-downloading: ${model.name}")
+                    outFile.delete()
+                }
+            }
+            if (!outFile.exists() || !valid) {
+                logger.lifecycle("Downloading dictation model: ${model.name}")
+                def tmp = new File(outDir, "${model.name}.tmp")
+                new URL(model.url).withInputStream { input ->
+                    tmp.withOutputStream { output -> output << input }
+                }
+                def verify = java.security.MessageDigest.getInstance('SHA-256')
+                tmp.withInputStream { input ->
+                    byte[] buf = new byte[8192]
+                    int read
+                    while ((read = input.read(buf)) >= 0) {
+                        if (read > 0) verify.update(buf, 0, read)
+                    }
+                }
+                def got = verify.digest().collect { String.format('%02x', it) }.join()
+                if (got != model.sha256) {
+                    tmp.delete()
+                    throw new GradleException("Checksum mismatch for ${model.name}: expected ${model.sha256}, got ${got}")
+                }
+                tmp.withInputStream { input ->
+                    outFile.withOutputStream { output -> output << input }
+                }
+                tmp.delete()
+            }
+        }
+    }
+}
+
 tasks.register('buildTinyAsrAndroid', Exec) {
     workingDir rootProject.projectDir
     commandLine 'bash', 'tools/build_tinyasr_android.sh'
@@ -57,6 +129,7 @@ tasks.register('buildTinyAsrAndroid', Exec) {
 }
 
 preBuild.dependsOn tasks.named('buildTinyAsrAndroid')
+preBuild.dependsOn tasks.named('downloadDictationModels')
 
 def abiVersionCodes = ['armeabi-v7a': 1, 'arm64-v8a': 2, 'x86': 3, 'x86_64': 4]
 android.applicationVariants.all { variant ->
